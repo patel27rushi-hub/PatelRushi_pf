@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rushi Patel | Portfolio</title>
+
+<!-- Icons -->
+<script src="https://kit.fontawesome.com/6dcf37ad2d.js" crossorigin="anonymous"></script>
+
+<!-- Typed JS -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<!-- AOS Animations -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+<style>
+     
+    
+/* ---------- THEME COLORS ---------- */
+:root {
+    --bg: #0d0d13;
+    --text: #ffffff;
+    --glass: rgba(255, 255, 255, 0.06);
+    --accent1: #ff61d8;
+    --accent2: #6b5bff;
+    --accent3: #2de2e6;
+}
+
+.light-mode {
+    --bg: #f2f2f7;
+    --text: #101010;
+    --glass: rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+    margin:0; padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.4s ease;
+    overflow-x: hidden;
+}
+
+/* ---------- FLOATING ANIME SHAPES ---------- */
+.shape {
+    position:absolute;
+    border-radius:50%;
+    opacity:0.35;
+    filter: blur(20px);
+    animation: float 6s infinite ease-in-out alternate;
+}
+
+.shape1 { width:300px; height:300px; top:80px; left:-100px; background:var(--accent1); }
+.shape2 { width:250px; height:250px; bottom:50px; right:-80px; background:var(--accent2); }
+.shape3 { width:180px; height:180px; top:350px; right:120px; background:var(--accent3); }
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-40px); }
+}
+
+/* ---------- NAVBAR ---------- */
+header {
+    width:100%;
+    padding:22px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+}
+
+.logo span {
+    background: linear-gradient(45deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav a {
+    margin-left:25px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:17px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent2);
+}
+
+.theme-btn {
+    margin-left:25px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--text);
+    font-size:22px;
+}
+
+/* ---------- HOME SECTION ---------- */
+.home {
+    height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:160px 80px;
+}
+
+.typing {
+    background: linear-gradient(60deg, var(--accent1), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight:700;
+}
+
+.btn {
+    padding:12px 22px;
+    background: linear-gradient(45deg, var(--accent2), var(--accent1));
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    margin-right:10px;
+    display:inline-block;
+    margin-top:20px;
+}
+
+.btn-outline {
+    padding:12px 22px;
+    border:2px solid var(--accent2);
+    color: var(--accent2);
+    border-radius:10px;
+    text-decoration:none;
+}
+
+/* Profile picture */
+.home-img img {
+    width:340px;
+    height:340px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--accent2);
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    from {transform: scale(1);}
+    to {transform: scale(1.04);}
+}
+
+/* ---------- ABOUT ---------- */
+.about, .projects, .contact {
+    padding:80px;
+}
+
+.title {
+    text-align:center;
+    font-size:34px;
+    margin-bottom:40px;
+}
+
+/* Skills */
+.skill {
+    padding:10px 20px;
+    background:var(--glass);
+    display:inline-block;
+    border-radius:10px;
+    margin:5px;
+    border:1px solid var(--accent3);
+}
+
+/* ---------- PROJECT CARDS ---------- */
+.project-grid {
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:25px;
+}
+
+.card {
+    background:var(--glass);
+    padding:25px;
+    border-radius:15px;
+    border:1px solid var(--accent1);
+    backdrop-filter: blur(10px);
+    transition:0.3s;
+}
+
+.card:hover { transform: translateY(-10px); }
+
+/* ---------- CONTACT ---------- */
+.contact-box {
+    display:flex;
+    gap:40px;
+}
+
+input, textarea {
+    width:100%;
+    padding:15px;
+    background:var(--glass);
+    border:none;
+    outline:none;
+    border-radius:10px;
+    margin-bottom:10px;
+    color:var(--text);
+}
+
+
+/* ---------- FULL RESPONSIVE FIX ---------- */
+
+@media (max-width: 1200px) {
+    .home {
+        padding: 140px 40px;
+    }
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 20px 25px;
+    }
+
+    nav a {
+        margin-left: 15px;
+        font-size: 15px;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 140px;
+        height: auto;
+        gap: 40px;
+    }
+
+    .home-img img {
+        width: 260px;
+        height: 260px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .contact-box {
+        flex-direction: column;
+    }
+
+    /* Resize floating shapes */
+    .shape1 { width: 220px; height: 220px; }
+    .shape2 { width: 180px; height: 180px; }
+    .shape3 { width: 150px; height: 150px; }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    .home {
+        padding: 110px 25px;
+    }
+
+    .home h1 { font-size: 24px; }
+    .home h3 { font-size: 18px; }
+
+    .home-img img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about, .projects, .contact {
+        padding: 50px 25px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    input, textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    nav a {
+        display: none;
+    }
+
+    .theme-btn {
+        margin-left: 0;
+    }
+
+    .home h1 { font-size: 20px; }
+    .home h3 { font-size: 16px; }
+
+    .btn, .btn-outline {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .home-img img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING ANIME SHAPES -->
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+<!-- NAVBAR -->
+<header>
+    <h2 class="logo">Rushi <span>Patel</span></h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="home">
+    <div data-aos="fade-right">
+        <h1>Hi, I'm <span>Rushi Patel</span></h1>
+        <h3>I am a <span class="typing"></span></h3>
+
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn-outline" href="#">Download Resume</a>
+
+        <div style="margin-top:20px;">
+            <a href="#"><i class="fab fa-instagram fa-2x" style="margin-right:15px;"></i></a>
+            <a href="#"><i class="fab fa-linkedin fa-2x" style="margin-right:15px;"></i></a>
+            <a href="#"><i class="fab fa-github fa-2x"></i></a>
+        </div>
+    </div>
+
+    <div data-aos="fade-left">
+        <img src="your-photo.jpg" alt="">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2 class="title" data-aos="fade-up">About Me</h2>
+
+    <p style="text-align:center; max-width:900px; margin:auto;" data-aos="zoom-in">
+        I am a creative and passionate developer who brings unique motion, anime-inspired visuals,
+        and modern UI into web experiences. I build stunning, fast, and interactive websites using
+        animations, gradients, shapes, and clean code.
+    </p>
+
+    <h3 style="margin-top:30px;">Skills</h3>
+    <div>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">Python</span>
+        <span class="skill">Django</span>
+        <span class="skill">MySQL</span>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+    <h2 class="title" data-aos="fade-up">Projects</h2>
+
+    <div class="project-grid">
+        <div class="card" data-aos="fade-up">
+            <h3>Car Price Prediction</h3>
+            <p>AI-based ML car value prediction system.</p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+            <h3>Event Booking Website</h3>
+            <p>Full-stack modern UI event booking website.</p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+            <h3>Jarvis Voice Assistant</h3>
+            <p>Python-based voice-controlled assistant.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2 class="title" data-aos="fade-up">Contact Me</h2>
+
+    <div class="contact-box">
+        <form data-aos="fade-right">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea placeholder="Message"></textarea>
+            <button class="btn">Send</button>
+        </form>
+
+        <div data-aos="fade-left">
+            <p>Email: patel27rushi@gmail.com</p>
+            <p>Phone: +91 XXXXX XXXXX</p>
+            <p>Location: India</p>
+        </div>
+    </div>
+</section>
+
+<!-- JS -->
+<script>
+    
+/* Typing Animation */
+var typed = new Typed(".typing", {
+    strings: ["Creative Developer", "Software Developer", "Developer"],
+    typeSpeed: 80,
+    backSpeed: 60,
+    loop: true
+});
+
+/* Dark / Light Mode */
+const themeBtn=document.getElementById("themeToggle");
+const body=document.body;
+
+if (localStorage.getItem("theme")==="light"){
+    body.classList.add("light-mode");
+    themeBtn.innerHTML="<i class='fas fa-sun'></i>";
+}
+
+themeBtn.addEventListener("click",()=>{
+    body.classList.toggle("light-mode");
+
+    if(body.classList.contains("light-mode")){
+        themeBtn.innerHTML="<i class='fas fa-sun'></i>";
+        localStorage.setItem("theme","light");
+    } else {
+        themeBtn.innerHTML="<i class='fas fa-moon'></i>";
+        localStorage.setItem("theme","dark");
+    }
+});
+</script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>AOS.init({ duration:1100, once:true });</script>
+
+</body>
+</html>
